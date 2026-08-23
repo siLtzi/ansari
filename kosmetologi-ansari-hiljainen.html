@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosmetologi Ansari — Diplomikosmetologi Oulussa</title>
+<meta name="description" content="Kosmetologi Ansari, diplomikosmetologi Oulussa vuodesta 2012. Kasvohoidot, käsihoidot, vahaus ja langoitus.">
+
+<!-- ============================================================
+     KUVALISTA — kaikki paikat, joihin tulee oikea kuva.
+     Jokainen paikka on merkitty sivulle numerolla (Kuva 01 jne).
+
+     01  Hero, taustakuva ............ 2400 × 1600 px  (3:2, vaaka)
+     02  Kosmetologi / esittely ...... 1600 × 2000 px  (4:5, pysty)
+     03  Kasvohoidot ................. 1600 ×  900 px  (16:9)
+     04  Käsihoidot .................. 1600 ×  900 px  (16:9)
+     05  Vahaus ja sokerointi ........ 1600 ×  900 px  (16:9)
+     06  Langoitus ................... 1600 ×  900 px  (16:9)
+     07  Lainausosio, taustakuva ..... 2400 × 1200 px  (2:1, vaaka)
+     08  Arkana-tuotekuva ............ 1400 × 1400 px  (1:1)
+     09  Liike / sisäänkäynti ........ 1800 × 1200 px  (3:2, vaaka)
+     10  Jakokuva someen (og:image) .. 1200 ×  630 px
+     11  Favicon ..................... 512 × 512 px
+
+     Vaihto: korvaa <div class="ph" ...> -elementti kuvalla, esim.
+       <img src="kuvat/02-kosmetologi.jpg" alt="Kosmetologi Ansari" width="1600" height="2000" loading="lazy">
+     Herossa ja lainausosiossa kuva menee .ph-elementin tilalle ja
+     päälle jäävä tummennus pitää tekstin luettavana.
+
+     Toimita kuvat myös .webp-muodossa ja pidä tiedostokoko alle 300 kt.
+     ============================================================ -->
+
+<meta property="og:title" content="Kosmetologi Ansari — Diplomikosmetologi Oulussa">
+<meta property="og:description" content="Kauneushoitola, jossa aika riittää yhdelle asiakkaalle.">
+<!-- <meta property="og:image" content="https://ansari.fi/kuvat/10-jakokuva.jpg"> -->
+<!-- <link rel="icon" href="/kuvat/11-favicon.png" sizes="512x512"> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KOSMETOLOGI ANSARI — variaatio D: "hiljainen"
+   Premium ei ole enemmän efektejä vaan vähemmän.
+   Lämmin tumma, samppanjan sävyiset hiusviivat, paljon ilmaa,
+   hitaat ja harvat liikkeet. Ei osoitinta seuraavia efektejä.
+   ============================================================ */
+
+:root{
+  --espresso:#141110;   /* lämmin tumma pohja */
+  --umber:   #1C1815;   /* nostetut pinnat */
+  --pearl:   #F0EAE3;   /* pehmeä valo */
+  --nude:    #B7A79A;   /* toissijainen teksti */
+  --champ:   #C2A67C;   /* hiusviivat ja pikkuotsikot */
+  --poppy:   #B4382E;   /* brändin punainen, käytetään säästeliäästi */
+
+  --display:"Marcellus", "Times New Roman", serif;
+  --body:"Manrope", -apple-system, "Segoe UI", sans-serif;
+
+  --gutter:clamp(1.5rem,6vw,7rem);
+  --max:1180px;
+  --slow:cubic-bezier(.22,.68,.28,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+
+body{
+  margin:0;
+  background:var(--espresso);
+  color:var(--pearl);
+  font-family:var(--body);
+  font-weight:200;
+  font-size:clamp(1rem,.95rem + .22vw,1.08rem);
+  line-height:1.85;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+::selection{ background:var(--champ); color:var(--espresso); }
+:focus-visible{ outline:1px solid var(--champ); outline-offset:5px; }
+
+/* ---------- typografia ---------- */
+
+.d{
+  font-family:var(--display);
+  font-weight:400;
+  line-height:1.08;
+  letter-spacing:.005em;
+  margin:0;
+}
+.d em{ font-style:italic; }
+
+.label{
+  font-size:.62rem;
+  font-weight:400;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--champ);
+  margin:0 0 1.8rem;
+}
+.lede{
+  font-size:clamp(1.02rem,.98rem + .35vw,1.18rem);
+  line-height:1.85;
+  max-width:46ch;
+  color:rgba(240,234,227,.86);
+}
+.nude{ color:var(--nude); }
+
+.wrap{ width:100%; max-width:var(--max); margin-inline:auto; padding-inline:var(--gutter); }
+.band{ padding-block:clamp(5.5rem,13vw,12rem); position:relative; }
+
+/* hiusviiva, joka piirtyy hitaasti auki */
+.rule{
+  height:1px; border:0; margin:0;
+  background:linear-gradient(90deg, transparent, rgba(194,166,124,.45), transparent);
+  transform:scaleX(0);
+  transition:transform 2.2s var(--slow);
+}
+.rule.vis{ transform:scaleX(1); }
+
+/* ---------- navi ---------- */
+
+.nav{
+  position:fixed; inset:0 0 auto 0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between; gap:2rem;
+  padding:1.8rem var(--gutter);
+  transition:transform .7s var(--slow), background .7s var(--slow), padding .7s var(--slow);
+}
+.nav.hide{ transform:translateY(-100%); }
+.nav.stuck{
+  background:rgba(20,17,16,.86);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  padding-block:1.05rem;
+}
+.mark{
+  font-family:var(--display);
+  font-size:.98rem;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  text-indent:.42em;
+}
+.links{ display:flex; align-items:center; gap:2.6rem; font-size:.66rem; letter-spacing:.28em; text-transform:uppercase; font-weight:300; }
+.links a{ position:relative; color:rgba(240,234,227,.78); transition:color .6s var(--slow); }
+.links a:hover{ color:var(--pearl); }
+.links a::after{
+  content:""; position:absolute; left:0; bottom:-6px; height:1px; width:100%;
+  background:var(--champ); transform:scaleX(0); transform-origin:center;
+  transition:transform .7s var(--slow);
+}
+.links a:hover::after{ transform:scaleX(1); }
+.cta{ border:1px solid rgba(194,166,124,.5); padding:.75rem 1.5rem; color:var(--pearl) !important; transition:background .7s var(--slow), border-color .7s var(--slow); }
+.cta:hover{ background:rgba(194,166,124,.14); border-color:var(--champ); }
+.cta::after{ display:none; }
+
+.burger{ display:none; width:30px; height:15px; position:relative; z-index:70; }
+.burger i{ position:absolute; left:0; width:100%; height:1px; background:var(--pearl); transition:transform .6s var(--slow), opacity .4s; }
+.burger i:nth-child(1){ top:0; } .burger i:nth-child(2){ top:7px; } .burger i:nth-child(3){ top:14px; }
+.burger.open i:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.burger.open i:nth-child(2){ opacity:0; }
+.burger.open i:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+.sheet{
+  position:fixed; inset:0; z-index:65; background:var(--umber);
+  display:flex; flex-direction:column; justify-content:center; gap:1.4rem; padding:var(--gutter);
+  opacity:0; pointer-events:none;
+  transition:opacity .8s var(--slow);
+}
+.sheet.open{ opacity:1; pointer-events:auto; }
+.sheet a{ font-family:var(--display); font-size:clamp(1.7rem,7vw,2.4rem); letter-spacing:.12em; text-transform:uppercase; }
+
+/* ---------- hero ---------- */
+
+.hero{
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:9rem var(--gutter) 6rem;
+  position:relative;
+  overflow:hidden;
+}
+/* hyvin hidas, tuskin havaittava valo — ei reagoi mihinkään */
+.hero::before{
+  content:"";
+  position:absolute; inset:-30%;
+  background:radial-gradient(48% 42% at 50% 34%, rgba(194,166,124,.16), transparent 68%);
+  animation:breathe 26s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes breathe{
+  0%,100%{ transform:scale(1); opacity:.75; }
+  50%{ transform:scale(1.14); opacity:1; }
+}
+
+.hero-in{ position:relative; z-index:2; max-width:52rem; }
+
+.hero .name{
+  font-family:var(--display);
+  font-size:clamp(2.6rem,9vw,6.2rem);
+  letter-spacing:.2em;
+  text-indent:.2em;
+  text-transform:uppercase;
+  line-height:1;
+  margin:0;
+}
+.hero .sub{
+  margin:1.6rem 0 0;
+  font-size:.62rem; letter-spacing:.46em; text-transform:uppercase; color:var(--champ);
+}
+.hero .claim{
+  font-family:var(--display);
+  font-size:clamp(1.25rem,3vw,1.9rem);
+  line-height:1.5;
+  margin:3.2rem auto 0;
+  max-width:24ch;
+  color:rgba(240,234,227,.92);
+}
+.hero .actions{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:3.2rem; }
+
+/* porrastettu, hidas sisääntulo */
+.fade{ opacity:0; transform:translateY(16px); transition:opacity 1.6s var(--slow), transform 1.6s var(--slow); }
+.ready .fade{ opacity:1; transform:none; transition-delay:calc(.25s + var(--i,0)*.22s); }
+
+.btn{
+  font-size:.64rem; letter-spacing:.3em; text-transform:uppercase; font-weight:300;
+  padding:1.15rem 2.4rem;
+  border:1px solid rgba(194,166,124,.5);
+  transition:background .8s var(--slow), color .8s var(--slow), border-color .8s var(--slow);
+}
+.btn:hover{ background:var(--champ); border-color:var(--champ); color:var(--espresso); }
+.btn--quiet{ border-color:rgba(240,234,227,.26); }
+.btn--quiet:hover{ background:transparent; border-color:var(--champ); color:var(--pearl); }
+
+.down{
+  position:absolute; bottom:2.6rem; left:50%; transform:translateX(-50%); z-index:2;
+  width:1px; height:56px;
+  background:linear-gradient(rgba(194,166,124,.7), transparent);
+  opacity:0;
+  transition:opacity 1.4s ease 1.9s;
+}
+.ready .down{ opacity:1; }
+
+/* ---------- yleinen paljastus ---------- */
+
+[data-in]{ opacity:0; transform:translateY(20px); transition:opacity 1.4s var(--slow), transform 1.4s var(--slow); transition-delay:calc(var(--i,0)*140ms); }
+[data-in].vis{ opacity:1; transform:none; }
+
+.frame{ position:relative; overflow:hidden; margin:0; clip-path:inset(100% 0 0 0); transition:clip-path 1.8s var(--slow); }
+.frame.vis{ clip-path:inset(0 0 0 0); }
+.frame .inner{
+  aspect-ratio:4/5;
+  background:linear-gradient(200deg,#2A231E,#100D0C);
+  transform:scale(1.09);
+  transition:transform 2.6s var(--slow);
+}
+.frame.vis .inner{ transform:scale(1); }
+.frame figcaption{
+  position:absolute; inset:auto 0 0 0; padding:1.2rem 1.4rem;
+  font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--nude);
+}
+
+/* ---------- esittely ---------- */
+
+.about{ display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(2.5rem,8vw,7rem); align-items:center; }
+.meta{ display:flex; flex-wrap:wrap; gap:2.2rem 4rem; margin-top:3.4rem; }
+.meta strong{ display:block; font-family:var(--display); font-weight:400; font-size:1.7rem; line-height:1; letter-spacing:.06em; }
+.meta span{ font-size:.58rem; letter-spacing:.28em; text-transform:uppercase; color:var(--nude); }
+
+/* ---------- hinnasto ---------- */
+
+.head{ text-align:center; margin-bottom:clamp(3rem,7vw,5.5rem); }
+.head .d{ font-size:clamp(2rem,5vw,3.2rem); letter-spacing:.14em; text-transform:uppercase; text-indent:.14em; }
+
+.group{ margin-bottom:clamp(3.5rem,7vw,6rem); }
+.group h3{
+  font-family:var(--display);
+  font-size:1.05rem; letter-spacing:.3em; text-transform:uppercase; text-indent:.3em;
+  color:var(--champ);
+  margin:0 0 .6rem;
+  text-align:center;
+}
+.group > p{ text-align:center; color:var(--nude); font-size:.92rem; margin:0 auto 2.8rem; max-width:44ch; }
+
+.item{
+  display:grid; grid-template-columns:1fr auto; gap:.35rem 1.6rem;
+  padding:1.35rem 0;
+  border-bottom:1px solid rgba(240,234,227,.09);
+  transition:border-color .8s var(--slow);
+}
+.item:hover{ border-color:rgba(194,166,124,.45); }
+.item b{ font-weight:300; font-size:1.02rem; letter-spacing:.01em; }
+.item .p{ font-family:var(--display); font-size:1.12rem; letter-spacing:.05em; white-space:nowrap; color:var(--champ); }
+.item small{ grid-column:1/-1; color:var(--nude); font-size:.86rem; line-height:1.7; max-width:60ch; font-weight:200; }
+
+.terms{ margin-top:4rem; text-align:center; color:var(--nude); font-size:.85rem; display:grid; gap:.5rem; }
+.terms b{ color:var(--pearl); font-weight:300; }
+
+/* ---------- lainaus ---------- */
+
+.quote{ background:var(--umber); text-align:center; }
+.quote p{
+  font-family:var(--display);
+  font-size:clamp(1.4rem,3.6vw,2.4rem);
+  line-height:1.5;
+  max-width:22ch;
+  margin:0 auto;
+}
+.quote cite{ display:block; margin-top:2.2rem; font-style:normal; font-size:.6rem; letter-spacing:.34em; text-transform:uppercase; color:var(--champ); }
+
+/* ---------- tuote ---------- */
+
+.arkana{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.5rem,8vw,6rem); align-items:center; }
+.vial{
+  aspect-ratio:1;
+  border:1px solid rgba(194,166,124,.3);
+  border-radius:50%;
+  display:grid; place-items:center;
+  background:radial-gradient(62% 62% at 40% 30%, rgba(240,234,227,.09), transparent 70%);
+}
+.vial span{ font-family:var(--display); font-size:clamp(1.5rem,4vw,2.4rem); letter-spacing:.32em; text-indent:.32em; text-transform:uppercase; }
+
+/* ---------- varaus ---------- */
+
+.booking{ text-align:center; }
+.embed{
+  margin-top:3rem; min-height:220px;
+  border:1px solid rgba(240,234,227,.12);
+  display:grid; place-items:center; padding:2rem;
+  font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--nude);
+}
+
+/* ---------- yhteystiedot ---------- */
+
+.info{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:3rem 2.5rem; margin-top:4rem; }
+.info h4{ margin:0 0 1rem; font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--champ); font-weight:400; }
+.info p{ margin:0; line-height:1.9; font-weight:200; }
+.info a{ transition:color .6s var(--slow); }
+.info a:hover{ color:var(--champ); }
+.some{ display:flex; gap:1.4rem; margin-top:.4rem; }
+.some a{ font-size:.62rem; letter-spacing:.24em; text-transform:uppercase; border-bottom:1px solid rgba(194,166,124,.4); padding-bottom:.2rem; }
+
+.foot{
+  border-top:1px solid rgba(240,234,227,.09);
+  padding:2.6rem var(--gutter);
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem 2rem;
+  font-size:.58rem; letter-spacing:.26em; text-transform:uppercase; color:var(--nude);
+}
+.foot b{ width:5px; height:5px; border-radius:50%; background:var(--poppy); display:inline-block; margin-right:.7rem; vertical-align:middle; }
+
+/* ---------- kuvapaikat ---------- */
+
+.ph{
+  position:relative;
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  gap:.6rem;
+  text-align:center;
+  padding:1.6rem;
+  border:1px dashed rgba(194,166,124,.34);
+  background:
+    repeating-linear-gradient(135deg, rgba(240,234,227,.02) 0 10px, transparent 10px 20px),
+    linear-gradient(200deg,#2A231E,#100D0C);
+  color:var(--nude);
+  overflow:hidden;
+}
+.ph::before{
+  content:"Kuva " attr(data-ph);
+  font-family:var(--display);
+  font-size:.74rem;
+  letter-spacing:.34em;
+  text-indent:.34em;
+  text-transform:uppercase;
+  color:var(--champ);
+}
+.ph::after{
+  content:attr(data-size);
+  font-size:.55rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(183,167,154,.7);
+}
+.ph span{ font-size:.85rem; line-height:1.55; max-width:30ch; font-weight:200; }
+
+/* koko leveydeltä täyttävä kuva: hero ja lainausosio */
+.bleed{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+.bleed .ph{ position:absolute; inset:0; z-index:2; border-width:0 0 1px 0; }
+.bleed img{ width:100%; height:100%; object-fit:cover; }
+.bleed::after{
+  content:"";
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(rgba(20,17,16,.55), rgba(20,17,16,.86));
+}
+.hero::before{ z-index:1; }
+
+.group .ph{ margin-bottom:2.6rem; }
+
+.frame .inner.ph{
+  background:
+    repeating-linear-gradient(135deg, rgba(240,234,227,.02) 0 10px, transparent 10px 20px),
+    linear-gradient(200deg,#2A231E,#100D0C);
+}
+
+/* ---------- responsiivisuus ---------- */
+
+@media (max-width:900px){
+  .links{ display:none; }
+  .burger{ display:block; }
+  .about, .arkana{ grid-template-columns:1fr; }
+  .frame .inner{ aspect-ratio:3/2; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation:none !important; transition-duration:.001ms !important; }
+  [data-in], .fade{ opacity:1 !important; transform:none !important; }
+  .frame{ clip-path:none !important; }
+  .frame .inner{ transform:none !important; }
+  .rule{ transform:scaleX(1) !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top">Ansari</a>
+  <nav class="links" aria-label="Päävalikko">
+    <a href="#hoidot">Hoidot</a>
+    <a href="#arkana">Tuotteet</a>
+    <a href="#yhteys">Yhteystiedot</a>
+    <a class="cta" href="#varaus">Varaa aika</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="sheet"><i></i><i></i><i></i></button>
+</header>
+
+<nav class="sheet" id="sheet" aria-label="Mobiilivalikko">
+  <a href="#hoidot">Hoidot</a>
+  <a href="#arkana">Tuotteet</a>
+  <a href="#varaus">Varaa aika</a>
+  <a href="#yhteys">Yhteystiedot</a>
+</nav>
+
+<main id="top">
+
+<section class="hero">
+  <!-- KUVA 01 — hero. Korvaa .ph-elementti: <img src="kuvat/01-hero.jpg" alt=""> -->
+  <div class="bleed" aria-hidden="true">
+    <div class="ph" data-ph="01" data-size="2400 × 1600 px · 3:2">
+      <span>Hoitohuone hämärässä tai lähikuva hoitotilanteesta. Tumma, lämmin, ei valkoista taustaa. Kuvan päälle jää tummennus, joten yksityiskohtien ei tarvitse erottua.</span>
+    </div>
+  </div>
+
+  <div class="hero-in">
+    <p class="sub fade" style="--i:0;margin:0 0 1.8rem">Diplomikosmetologi · Oulu</p>
+    <h1 class="name fade" style="--i:1">Ansari</h1>
+    <p class="claim fade" style="--i:2">Kauneushoitola, jossa aika riittää yhdelle asiakkaalle.</p>
+    <div class="actions fade" style="--i:3">
+      <a class="btn" href="#varaus">Varaa aika</a>
+      <a class="btn btn--quiet" href="#hoidot">Hinnasto</a>
+    </div>
+  </div>
+  <span class="down" aria-hidden="true"></span>
+</section>
+
+<hr class="rule" data-rule>
+
+<section class="band">
+  <div class="wrap about">
+    <figure class="frame" data-frame>
+      <!-- KUVA 02 — korvaa: <img class="inner" src="kuvat/02-kosmetologi.jpg" alt="Kosmetologi Ansari" width="1600" height="2000"> -->
+      <div class="inner ph" data-ph="02" data-size="1600 × 2000 px · 4:5">
+        <span>Kosmetologi itse työssään tai muotokuva. Tämä on sivun tärkein kuva — se myy luottamuksen.</span>
+      </div>
+      <figcaption>Kosmetologi Ansari</figcaption>
+    </figure>
+    <div>
+      <p class="label" data-in>Kuka sinua hoitaa</p>
+      <h2 class="d" style="font-size:clamp(1.8rem,4vw,2.8rem)" data-in>Vuodesta 2012,<br><em>saman käden jäljellä.</em></h2>
+      <p class="lede" style="margin-top:2rem" data-in>Valmistuin diplomikosmetologiksi Oulun kosmetologikoulusta vuonna 2012. Hoito alkaa aina ihon kartoituksella — mitä iho tarvitsee juuri nyt ja mitä se ei kaipaa lainkaan.</p>
+      <p class="nude" style="max-width:48ch" data-in>Varaan jokaiselle asiakkaalle oman ajan. Et jaa hoitohuonetta etkä huomiota kenenkään kanssa.</p>
+      <div class="meta">
+        <div data-in><strong>2012</strong><span>Vuodesta lähtien</span></div>
+        <div data-in style="--i:1"><strong>1:1</strong><span>Yksi asiakas kerrallaan</span></div>
+        <div data-in style="--i:2"><strong>Arkana</strong><span>Hoitotuotteet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" data-rule>
+
+<section class="band" id="hoidot">
+  <div class="wrap">
+    <div class="head">
+      <p class="label" data-in>Hoidot ja hinnat</p>
+      <h2 class="d" data-in>Hinnasto</h2>
+    </div>
+    <div id="menu"></div>
+    <div class="terms" data-in>
+      <p style="margin:0"><b>Varaathan aikasi hyvissä ajoin.</b> Kerro varauksen yhteydessä allergioista ja käytössä olevista ihonhoitotuotteista.</p>
+      <p style="margin:0"><b>Peruutusehdot.</b> Peruuta viimeistään edellisenä päivänä. Peruuttamatta jääneestä ajasta veloitetaan hoidon hinta kokonaisuudessaan.</p>
+      <p style="margin:0">Hinnat sisältävät alv 25,5 %.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band quote">
+  <!-- KUVA 07 — lainausosion tausta. Korvaa .ph-elementti: <img src="kuvat/07-tausta.jpg" alt=""> -->
+  <div class="bleed" aria-hidden="true">
+    <div class="ph" data-ph="07" data-size="2400 × 1200 px · 2:1">
+      <span>Rauhallinen tunnelmakuva: yksityiskohta hoitohuoneesta, kädet työssä tai tuotteet pöydällä. Ei kasvoja.</span>
+    </div>
+  </div>
+
+  <div class="wrap" style="position:relative;z-index:2">
+    <p class="d" data-in>Hyvä hoito ei näy heti. Se näkyy kuukauden päästä.</p>
+    <cite data-in style="--i:1">Kosmetologi Ansari</cite>
+  </div>
+</section>
+
+<section class="band" id="arkana">
+  <div class="wrap arkana">
+    <!-- KUVA 08 — korvaa: <img src="kuvat/08-arkana.jpg" alt="Arkana-hoitotuotteet" width="1400" height="1400"> -->
+    <div class="ph" data-ph="08" data-size="1400 × 1400 px · 1:1" style="aspect-ratio:1" data-in>
+      <span>Arkana-tuotteet aseteltuna. Tumma tausta, pehmeä sivuvalo — ei valmistajan omaa pakkauskuvaa valkoisella.</span>
+    </div>
+    <div>
+      <p class="label" data-in>Hoitotuotteet</p>
+      <h2 class="d" style="font-size:clamp(1.8rem,4vw,2.8rem)" data-in>Luonnollisia raaka-aineita,<br><em>tutkittua kemiaa.</em></h2>
+      <p class="lede" style="margin-top:2rem" data-in>Käytän hoidoissa Arkanan ammattilaissarjaa sekä hoitohuoneessa että kotihoidon suosituksissa.</p>
+      <p class="nude" style="max-width:48ch" data-in>Tuotteet valitaan ihotyypin mukaan hoidon yhteydessä. Saat mukaasi vain sen, mitä ihosi oikeasti tarvitsee.</p>
+      <p style="margin-top:2.6rem" data-in><a class="btn btn--quiet" href="#yhteys">Kysy tuotteista</a></p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" data-rule>
+
+<section class="band booking" id="varaus">
+  <div class="wrap">
+    <p class="label" data-in>Nettiajanvaraus</p>
+    <h2 class="d" style="font-size:clamp(1.9rem,5vw,3.2rem);letter-spacing:.1em;text-transform:uppercase" data-in>Varaa aika</h2>
+    <p class="lede nude" style="margin:1.6rem auto 0" data-in>Varaus onnistuu vuorokauden ympäri. Vahvistus tulee tekstiviestillä.</p>
+    <!-- Timman / Booksalonin varauskalenteri upotetaan tähän -->
+    <div class="embed" data-in>Varauskalenterin upotus tähän</div>
+    <p style="margin-top:2.6rem" data-in><a class="btn" href="tel:0207579170">Tai soita 020 757 9170</a></p>
+  </div>
+</section>
+
+<hr class="rule" data-rule>
+
+<section class="band" id="yhteys">
+  <div class="wrap">
+    <p class="label" data-in>Yhteystiedot</p>
+    <h2 class="d" style="font-size:clamp(1.9rem,5vw,3.2rem)" data-in>Tervetuloa käymään.</h2>
+
+    <!-- KUVA 09 — korvaa: <img src="kuvat/09-liike.jpg" alt="Kosmetologi Ansarin sisäänkäynti" width="1800" height="1200"> -->
+    <div class="ph" data-ph="09" data-size="1800 × 1200 px · 3:2" style="aspect-ratio:3/2;margin-top:3rem" data-in>
+      <span>Sisäänkäynti tai odotustila, jotta asiakas tunnistaa paikan tullessaan. Voi korvata myös upotetulla kartalla.</span>
+    </div>
+
+    <div class="info" data-in>
+      <div>
+        <h4>Puhelin</h4>
+        <p><a href="tel:0207579170">020 757 9170</a></p>
+        <p class="nude" style="font-size:.88rem">Jos en vastaa, olen hoidossa — soitan takaisin.</p>
+      </div>
+      <div>
+        <h4>Osoite</h4>
+        <p>Rauhalankatu 46<br>90120 Oulu</p>
+      </div>
+      <div>
+        <h4>Aukioloajat</h4>
+        <p>Ma–Pe 10–18<br><span class="nude">La–Su sopimuksen mukaan</span></p>
+      </div>
+      <div>
+        <h4>Seuraa</h4>
+        <div class="some">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span><b></b>© <span id="year">2026</span> Kosmetologi Ansari · Oulu</span>
+  <span>Verkkosivut: Digipaja</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* HUOM: hinnat luettu vanhan sivun kuvakaappauksesta — tarkista asiakkaalta. */
+  var GROUPS = [
+    { title:"Kasvohoidot", note:"Jokainen kasvohoito alkaa ihon kartoituksella.",
+      img:"Kasvohoito käynnissä: kädet, naamio tai laite lähikuvassa. Ei kuvapankkikuvaa.", items:[
+      ["Virkistävä kasvohoito","55 €","Alkupuhdistus, kuorinta, pikähieronta, naamio, seerumi sekä loppuvoide kasvoille ja silmänympärysiholle."],
+      ["Perusihonpuhdistus","80 €","Alkupuhdistus, kuorinta, höyrytys, mekaaninen ihonpuhdistus, kasvoveto, hieronta, naamio, seerumi ja loppuvoide."],
+      ["Ultraäänikuorinta","90 €","Hellävarainen kuorinta ultraäänellä, sopii myös herkälle iholle."],
+      ["Ultraäänikasvohoito","115 €","Alkupuhdistus, ultraäänikuorinta, höyrytys, mekaaninen syväpuhdistus, kasvoveto, hieronta, naamio ja seerumi."],
+      ["Timanttihionta","98 €","Mekaaninen hionta, joka tasoittaa ihon pintaa ja kirkastaa väriä."],
+      ["Timanttihionta kasvohoitona","115 €","Alkupuhdistus, timanttihionta, höyrytys, mekaaninen syväpuhdistus, kasvoveto, hieronta, naamio ja seerumi."],
+      ["AHA-hedelmähappokuorinta 30 %","135 €",""],
+      ["AHA-hedelmähappokuorinta 40 %","135 €",""]
+    ]},
+    { title:"Käsihoidot", note:"", img:"Kädet hoidossa tai valmiit kynnet lähikuvassa.", items:[
+      ["Erikoiskäsihoito","55 €","Käsikylpy, kynsien ja kynsinauhojen muotoilu, kuorinta, naamio, hieronta sekä lakkaus."]
+    ]},
+    { title:"Vahaus ja sokerointi", note:"Sokerointi on hellävaraisempi vaihtoehto herkälle iholle. Karvan pituus vähintään noin 5 mm.",
+      img:"Välineet ja sokerimassa siististi aseteltuna. Rauhallinen, kliininen ja puhdas — ei hoitotilannetta.", items:[
+      ["Sääret","47 €",""],
+      ["Reidet","47 €",""],
+      ["Bikinilinja","39 €",""],
+      ["Kainalot","39 €",""],
+      ["Kasvot","47 €",""],
+      ["Sääret, sokerointi","47 €",""],
+      ["Reidet, sokerointi","47 €",""],
+      ["Kainalot, sokerointi","39 €",""],
+      ["Bikinilinja, sokerointi","39 €",""],
+      ["Brazilian, sokerointi","55 €",""],
+      ["Brazilian täydellinen, sokerointi","89 €",""]
+    ]},
+    { title:"Langoitus", note:"Karvanpoisto langalla ilman kemikaaleja ja kuumaa vahaa.",
+      img:"Lanka kädessä työn aikana — tunnistettava ja harvinainen kuva, kannattaa ottaa hyvin.", items:[
+      ["Koko kasvot","55 €",""],
+      ["Koko kasvot, ensimmäinen kerta tai runsas karvoitus","65 €",""],
+      ["Ylähuuli","20 €",""],
+      ["Kulmat","20 €",""],
+      ["Leuka","20 €",""]
+    ]}
+  ];
+
+  var menu = document.getElementById("menu");
+  var imgNo = 2; /* kuvat 03–06 tulevat hinnaston ryhmille */
+
+  GROUPS.forEach(function(g){
+    var sec = document.createElement("div");
+    sec.className = "group";
+    var rows = g.items.map(function(it){
+      return '<div class="item"><b>' + it[0] + '</b><span class="p">' + it[1] + '</span>' +
+             (it[2] ? '<small>' + it[2] + '</small>' : '') + '</div>';
+    }).join("");
+
+    imgNo++;
+    var no = ("0" + imgNo).slice(-2);
+    /* KUVAT 03–06 — korvaa: <img src="kuvat/0X-ryhma.jpg" alt="" width="1600" height="900" loading="lazy"> */
+    var ph = '<div class="ph" data-ph="' + no + '" data-size="1600 × 900 px · 16:9" ' +
+             'style="aspect-ratio:16/9" data-in><span>' + g.img + '</span></div>';
+
+    sec.innerHTML = ph +
+                    '<h3 data-in>' + g.title + '</h3>' +
+                    (g.note ? '<p data-in>' + g.note + '</p>' : '') +
+                    '<div data-in>' + rows + '</div>';
+    menu.appendChild(sec);
+  });
+
+  /* hidas sisääntulo */
+  function ready(){ document.body.classList.add("ready"); }
+  window.addEventListener("load", ready);
+  setTimeout(ready, 400);
+
+  /* paljastukset — yksi observer kaikelle */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target); }
+    });
+  }, { threshold:.08, rootMargin:"0px 0px -4% 0px" });
+
+  document.querySelectorAll("[data-in], [data-rule], [data-frame]").forEach(function(el){ io.observe(el); });
+
+  /* navi piiloutuu alaspäin selatessa, palaa ylöspäin */
+  var nav = document.getElementById("nav"), last = 0;
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY;
+    nav.classList.toggle("stuck", y > 40);
+    nav.classList.toggle("hide", y > 220 && y > last);
+    last = y;
+  }, { passive:true });
+
+  /* mobiilivalikko */
+  var burger = document.getElementById("burger"), sheet = document.getElementById("sheet");
+  function toggle(force){
+    var open = force !== undefined ? force : !sheet.classList.contains("open");
+    sheet.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function(){ toggle(); });
+  sheet.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ toggle(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") toggle(false); });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
